@@ -1,0 +1,90 @@
+{
+  "id": "apick-jeonse-ratio-report",
+  "bin": "jeonse-ratio-report",
+  "title": "전세가율·전월세 리포트",
+  "description": "시군구·계약월의 전월세 거래로 전세 비중·중위 보증금·전세가율을 단지별로 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "lawd5"
+  },
+  "options": [
+    {
+      "name": "month",
+      "help": "계약월 YYYYMM",
+      "required": true,
+      "normalize": "yyyymm"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/rtms_rent",
+      "params": {
+        "lawdCd": "{input}",
+        "dealYmd": "{opt.month}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "단지",
+      "path": [
+        "name"
+      ]
+    },
+    {
+      "name": "거래 수",
+      "path": [
+        "count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "중위 보증금",
+      "path": [
+        "median_amount"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "중위 면적",
+      "path": [
+        "median_area"
+      ]
+    },
+    {
+      "name": "지역 전세 비중",
+      "path": [
+        "summary.jeonse_share_pct"
+      ],
+      "fmt": "pct",
+      "scope": "root"
+    },
+    {
+      "name": "지역 전세가율",
+      "path": [
+        "summary.median_jeonse_ratio_pct"
+      ],
+      "fmt": "pct",
+      "scope": "root"
+    }
+  ],
+  "rows": {
+    "path": [
+      "complexes"
+    ]
+  },
+  "flags": [
+    {
+      "label": "전세가율 80% 이상",
+      "when": [
+        {
+          "col": "지역 전세가율",
+          "op": "ge",
+          "value": 80
+        }
+      ]
+    }
+  ]
+}

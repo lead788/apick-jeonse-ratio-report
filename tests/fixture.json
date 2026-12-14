@@ -1,0 +1,54 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "11680"
+  ],
+  "sampleOptions": {
+    "month": "202611"
+  },
+  "mock": {
+    "/rest/rtms_rent": {
+      "summary": {
+        "total": 4,
+        "jeonse_share_pct": 75,
+        "median_deposit": 590000000,
+        "median_jeonse_ratio_pct": 50.2
+      },
+      "complexes": [
+        {
+          "name": "가나아파트",
+          "count": 3,
+          "median_amount": 590000000,
+          "median_price_per_sqm": 6943627,
+          "median_area": 85
+        }
+      ],
+      "cost": 50
+    }
+  },
+  "expect": {
+    "단지": "가나아파트",
+    "지역 전세가율": "50.2%"
+  },
+  "expectedRows": [
+    {
+      "입력값": "11680",
+      "단지": "가나아파트",
+      "거래 수": 3,
+      "중위 보증금": "590,000,000",
+      "중위 면적": 85,
+      "지역 전세 비중": "75%",
+      "지역 전세가율": "50.2%",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/rtms_rent"
+  ],
+  "expectedFirstParams": {
+    "lawdCd": "11680",
+    "dealYmd": "202611"
+  }
+}
